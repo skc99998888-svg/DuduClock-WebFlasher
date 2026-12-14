@@ -1,0 +1,17 @@
+{
+  "name": "嘉创工坊天气时钟（有灯效·图片接线）",
+  "version": "2026.12.14",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "app.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}

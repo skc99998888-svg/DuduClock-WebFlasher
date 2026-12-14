@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>嘉创工坊天气时钟 2.2 · 在线烧录</title>
+  <meta name="description" content="嘉创工坊天气时钟 2.2 在线烧录：浏览器直接给 ESP32-C3 设备刷入最新 app 固件，保留 WiFi、主题和横幅设置。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand">嘉创工坊</div>
+      <h1>天气时钟 2.2 · 在线烧录</h1>
+      <p class="subtitle">不用装软件，用电脑浏览器直接给设备刷入最新固件。</p>
+      <p class="release" id="release-line">正在读取版本信息…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="browser-banner" class="banner error" hidden></div>
+
+    <section class="banner ok">
+      <strong>只更新程序（app 分区），保留你的设置。</strong>
+      <span>WiFi 配网、主题、横幅都不会被清掉。</span>
+    </section>
+
+    <section class="banner danger">
+      <strong>烧录时如果出现「Erase device」页面，千万不要勾选那个方框。</strong>
+      <span>保持默认不勾，直接点「下一步（保持不勾选）」，再点「开始烧录」。勾了会清空 WiFi、主题和横幅。</span>
+    </section>
+
+    <section class="steps">
+      <h2>操作步骤</h2>
+      <ol>
+        <li>用<strong>电脑版 Chrome 或 Edge</strong> 打开本页（手机、微信内置浏览器、Firefox、Safari 不支持网页烧录）。</li>
+        <li>用能传数据的 USB 线把设备连到电脑，在下面找到你设备的硬件版本。</li>
+        <li>点「连接并烧录」，在浏览器弹出的列表里选中设备的 COM 口（CH340/CP210x/USB 串行设备），点「连接」。</li>
+        <li>出现「⚠ 不要勾选擦除」页面时<strong>不要勾选</strong>，点「下一步（保持不勾选）」，再点「开始烧录」，等进度走完提示「烧录完成！」。</li>
+        <li>烧完后如果设备没有正常启动，拔掉 USB 线再插一次（或按一下板子上的 EN 键）。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>选择你的硬件版本</h2>
+      <p class="hint">
+        有灯效版 = 带灯带和风车电机的机型；无灯效版 = 没有灯和电机的机型。
+        「默认接线」和「图片接线」是两种屏幕排线，选错会黑屏或花屏，请按你购买时的版本选；拿不准就先问卖家。
+      </p>
+      <div class="cards" id="cards">
+        <article class="card" data-key="lamp-default">
+          <div class="card-head">
+            <h3>有灯效 · 默认接线</h3>
+            <span class="tag">带灯 / 电机</span>
+          </div>
+          <p class="desc">带灯带和风车电机，屏幕为默认接线（TFT 2/4/6/7/9/10）。</p>
+          <div class="meta">
+            <span class="ver">版本 —</span>
+            <span class="size">— MB</span>
+          </div>
+          <code class="sha" title="">sha256 —</code>
+          <esp-web-install-button manifest="firmware/lamp-default/manifest.json">
+            <button slot="activate" class="flash-btn">连接并烧录</button>
+            <span slot="unsupported">当前浏览器不支持网页烧录，请用电脑版 Chrome 或 Edge 打开本页。</span>
+            <span slot="not-allowed">请用 HTTPS 地址打开本页。</span>
+          </esp-web-install-button>
+        </article>
+
+        <article class="card" data-key="lamp-imgwire">
+          <div class="card-head">
+            <h3>有灯效 · 图片接线</h3>
+            <span class="tag">带灯 / 电机</span>
+          </div>
+          <p class="desc">带灯带和风车电机，图片接线板（ESP32-C3-3.5" 底板，TFT 2/3/4/5/7/9）。</p>
+          <div class="meta">
+            <span class="ver">版本 —</span>
+            <span class="size">— MB</span>
+          </div>
+          <code class="sha" title="">sha256 —</code>
+          <esp-web-install-button manifest="firmware/lamp-imgwire/manifest.json">
+            <button slot="activate" class="flash-btn">连接并烧录</button>
+            <span slot="unsupported">当前浏览器不支持网页烧录，请用电脑版 Chrome 或 Edge 打开本页。</span>
+            <span slot="not-allowed">请用 HTTPS 地址打开本页。</span>
+          </esp-web-install-button>
+          <p class="note">图片接线板烧完后不会自动进系统，需要拔插一次 USB 线或按 EN 键。</p>
+        </article>
+
+        <article class="card" data-key="nolamp-default">
+          <div class="card-head">
+            <h3>无灯效 · 默认接线</h3>
+            <span class="tag plain">无灯 / 电机</span>
+          </div>
+          <p class="desc">没有灯带和风车电机，屏幕为默认接线（TFT 2/4/6/7/9/10）。</p>
+          <div class="meta">
+            <span class="ver">版本 —</span>
+            <span class="size">— MB</span>
+          </div>
+          <code class="sha" title="">sha256 —</code>
+          <esp-web-install-button manifest="firmware/nolamp-default/manifest.json">
+            <button slot="activate" class="flash-btn">连接并烧录</button>
+            <span slot="unsupported">当前浏览器不支持网页烧录，请用电脑版 Chrome 或 Edge 打开本页。</span>
+            <span slot="not-allowed">请用 HTTPS 地址打开本页。</span>
+          </esp-web-install-button>
+        </article>
+
+        <article class="card" data-key="nolamp-imgwire">
+          <div class="card-head">
+            <h3>无灯效 · 图片接线</h3>
+            <span class="tag plain">无灯 / 电机</span>
+          </div>
+          <p class="desc">没有灯带和风车电机，图片接线板（ESP32-C3-3.5" 底板，TFT 2/3/4/5/7/9）。</p>
+          <div class="meta">
+            <span class="ver">版本 —</span>
+            <span class="size">— MB</span>
+          </div>
+          <code class="sha" title="">sha256 —</code>
+          <esp-web-install-button manifest="firmware/nolamp-imgwire/manifest.json">
+            <button slot="activate" class="flash-btn">连接并烧录</button>
+            <span slot="unsupported">当前浏览器不支持网页烧录，请用电脑版 Chrome 或 Edge 打开本页。</span>
+            <span slot="not-allowed">请用 HTTPS 地址打开本页。</span>
+          </esp-web-install-button>
+          <p class="note">图片接线板烧完后不会自动进系统，需要拔插一次 USB 线或按 EN 键。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>常见问题</h2>
+      <details>
+        <summary>点「连接并烧录」后列表里找不到设备？</summary>
+        <p>换一根能传数据的 USB 线（很多充电线只有电源线）；关掉其他占用串口的软件（串口助手、Arduino IDE、PlatformIO 监视器）；如果设备管理器里 USB 转串口设备带黄色感叹号，需要先装对应驱动（CH340 / CP210x）。</p>
+      </details>
+      <details>
+        <summary>烧完以后 WiFi、主题、横幅还在吗？</summary>
+        <p>在。网页烧录只写入 app 分区，不会动 WiFi 配网、主题包和横幅设置——前提是烧录过程中没有勾选「Erase device」。</p>
+      </details>
+      <details>
+        <summary>不小心勾了 Erase device 怎么办？</summary>
+        <p>设备会被恢复成出厂设置：需要重新配 WiFi、重新装主题包和设置横幅。固件本身还是正常的，只是设置丢了。</p>
+      </details>
+      <details>
+        <summary>可以手机烧录吗？</summary>
+        <p>iPhone / iPad 不行。安卓手机的 Chrome 配 OTG 线理论可用，但没有验证过，建议用电脑。</p>
+      </details>
+      <details>
+        <summary>烧到一半失败或页面关了怎么办？</summary>
+        <p>重新插拔 USB，刷新页面再烧一次即可。中途失败不会清掉设置（只要没勾 Erase device）。</p>
+      </details>
+      <details>
+        <summary>选错版本烧了怎么办？</summary>
+        <p>重新选对版本再烧一次即可，不会损坏设备。</p>
+      </details>
+      <details>
+        <summary>原理是什么？安全吗？</summary>
+        <p>页面用开源的 ESP Web Tools（ESPHome 官方项目）在浏览器里调用 Web Serial 接口，等价于电脑上执行 <code>esptool write_flash 0x10000 app.bin</code>：只擦写 app 所在区域（约 3 MB），不碰 NVS 设置分区和主题存储分区。目前版本只刷 app，不提供整包刷写。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>嘉创工坊天气时钟 2.2 · 网页烧录工具基于 <a href="web/LICENSE" target="_blank" rel="noopener">ESP Web Tools</a>（Apache-2.0），资源自托管。</p>
+    </div>
+  </footer>
+
+  <script type="module" src="web/install-button.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

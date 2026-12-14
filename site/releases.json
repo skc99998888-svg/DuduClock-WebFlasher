@@ -1,0 +1,40 @@
+{
+  "version": "2026.12.14",
+  "date": "2026-12-14",
+  "note": "修复每小时自动重启（天气请求栈溢出）",
+  "app_offset": 65536,
+  "variants": [
+    {
+      "key": "lamp-default",
+      "label": "有灯效·默认接线",
+      "size": 3009728,
+      "sha256": "3e1cb36f3803cdc2df48cfef3f54ea5dbece9d48b64ff580d531ea0f4369008c",
+      "manifest": "firmware/lamp-default/manifest.json",
+      "file": "firmware/lamp-default/app.bin"
+    },
+    {
+      "key": "lamp-imgwire",
+      "label": "有灯效·图片接线",
+      "size": 3009776,
+      "sha256": "b0b1e688d0009b074d41bab375bcb889d686b975681b29ce3a352d041b0ceedf",
+      "manifest": "firmware/lamp-imgwire/manifest.json",
+      "file": "firmware/lamp-imgwire/app.bin"
+    },
+    {
+      "key": "nolamp-default",
+      "label": "无灯效·默认接线",
+      "size": 2954752,
+      "sha256": "a01ed4cd72c9ac243db305d96caf2ca0d307813cf3be41d278113d9723d0bda4",
+      "manifest": "firmware/nolamp-default/manifest.json",
+      "file": "firmware/nolamp-default/app.bin"
+    },
+    {
+      "key": "nolamp-imgwire",
+      "label": "无灯效·图片接线",
+      "size": 2954752,
+      "sha256": "0a4587caebeb26a592a4c6751ae8df0f5cf919dd2cf70769abaee0f4a7ac49f3",
+      "manifest": "firmware/nolamp-imgwire/manifest.json",
+      "file": "firmware/nolamp-imgwire/app.bin"
+    }
+  ]
+}
