@@ -3,6 +3,13 @@
 给用户用浏览器（Web Serial）直接烧录最新 app 固件的静态网站。源码与站点在同一个仓库，
 `site/` 是发布目录（GitHub Pages 通过 `.github/workflows/pages.yml` 发布 `site/`）。
 
+## 线上地址
+
+- 大陆主入口（CloudBase）：<https://outdoor-camel-d4gcr7q2095e855d3-1560677735.tcloudbaseapp.com/>
+- 备用入口（GitHub Pages）：<https://skc99998888-svg.github.io/DuduClock-WebFlasher/>
+
+两个入口内容一致；CloudBase 体验版 2027-06-14 到期，见 `docs/deploy.md`。
+
 ## 为什么是网页 USB 直烧，不是 OTA
 
 - `huge_app.csv` 只有一个 3 MB 的 app 槽（app 已占 3,009,728 B ≈ 95.7%），SPIFFS 917 KB 且被主题占满，

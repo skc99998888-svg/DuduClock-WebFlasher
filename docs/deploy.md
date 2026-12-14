@@ -7,6 +7,13 @@
 
 两个入口内容完全一样，都是 `site/` 目录。
 
+## 当前线上地址（2026-12-14）
+
+- GitHub Pages：<https://skc99998888-svg.github.io/DuduClock-WebFlasher/>（仓库 `skc99998888-svg/DuduClock-WebFlasher`）
+- CloudBase（大陆主入口）：<https://outdoor-camel-d4gcr7q2095e855d3-1560677735.tcloudbaseapp.com/>
+  - envId：`outdoor-camel-d4gcr7q2095e855d3`，地域 ap-shanghai，套餐「体验版」，**到期 2027-06-14**
+  - 到期前需要在腾讯云控制台续期或改套餐，否则大陆入口会停（GitHub Pages 不受影响）
+
 ---
 
 ## 一、GitHub Pages
@@ -69,7 +76,7 @@ GitHub Pages 约 1 分钟后生效。
 ```bash
 npm install -g @cloudbase/cli
 tcb login                                   # 浏览器授权登录腾讯云
-tcb hosting deploy ./site / -e <envId>      # 以 tcb hosting deploy --help 为准
+tcb hosting deploy ./site -e outdoor-camel-d4gcr7q2095e855d3 --ignore ".nojekyll" --verify
 ```
 
 CLI 装不了也可以直接在控制台手动上传 `site/` 里的全部文件（保留目录结构）。
@@ -81,8 +88,10 @@ CLI 装不了也可以直接在控制台手动上传 `site/` 里的全部文件�
 
 ### 每次发版后更新
 
-重新跑 `publish_site.py` 后重跑一次 `tcb hosting deploy ./site / -e <envId>` 即可（会覆盖同名文件；
-旧版本 bin 文件名带目录不变，靠覆盖更新）。
+重新跑 `publish_site.py` 后重跑一次
+`tcb hosting deploy ./site -e outdoor-camel-d4gcr7q2095e855d3 --ignore ".nojekyll" --verify`
+即可（会覆盖同名文件；`.nojekyll` 是给 GitHub Pages 的，CloudBase 不上传它，不加 `--ignore` 一致性校验会报缺文件）。
+旧版本 bin 文件名带目录不变，靠覆盖更新。
 
 ---
 
