@@ -27,15 +27,18 @@ git commit -m "site: 天气时钟 2.2 在线烧录"
 gh repo create DuduClock-WebFlasher --public --source=. --remote=origin --push
 ```
 
-打开 Pages（仓库 Settings → Pages → Source: Deploy from a branch → Branch: `main`，目录 `/site`），
-或者命令行：
+GitHub Pages 的分支部署只支持仓库根目录 `/` 或 `/docs`，我们的发布目录是 `site/`，
+所以用仓库里的 `.github/workflows/pages.yml`（GitHub Actions）把 `site/` 发布出去。
+仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**，或者命令行：
 
 ```bash
-gh api --method POST repos/{owner}/DuduClock-WebFlasher/pages \
-  -f "source[branch]=main" -f "source[path]=/site"
+gh api --method POST repos/{owner}/DuduClock-WebFlasher/pages -f build_type=workflow
 ```
 
+（如果已存在 Pages 设置会返回 409，改用 `--method PUT`。）
+
 访问地址：`https://<你的GitHub用户名>.github.io/DuduClock-WebFlasher/`
+每次 `git push` 到 `main` 后 Actions 会自动重新部署，约 1–2 分钟生效。
 
 ### 每次发版后更新
 

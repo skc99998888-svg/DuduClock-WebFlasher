@@ -1,7 +1,7 @@
 # 嘉创工坊天气时钟 2.2 · 网页在线烧录站
 
 给用户用浏览器（Web Serial）直接烧录最新 app 固件的静态网站。源码与站点在同一个仓库，
-`site/` 就是发布目录（GitHub Pages 直接指向 `/site`）。
+`site/` 是发布目录（GitHub Pages 通过 `.github/workflows/pages.yml` 发布 `site/`）。
 
 ## 为什么是网页 USB 直烧，不是 OTA
 
